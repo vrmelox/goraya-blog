@@ -1,5 +1,7 @@
 import { articles } from "../data/articles"
+import { Link } from 'react-router-dom'
 import { categories } from "../data/categories"
+import { FormatArticles } from "../components/FormatArticles"
 
 export const Home = () => {
   const articleun = articles[articles.length - 1]
@@ -12,7 +14,7 @@ export const Home = () => {
         <section className="flex gap-6">
           
           {/* Article principal */}
-          <div
+          <Link to={`articles/${(articleun.title.replace(',', ''))}`}
             className="cursor-pointer w-2/3 h-150 bg-center bg-cover rounded-2xl shadow-2xl overflow-hidden group transition-transform duration-300 hover:scale-[1.02]"
             style={{ backgroundImage: `url(${articleun.image})` }}
           >
@@ -30,7 +32,7 @@ export const Home = () => {
                 <span>{articleun.date}</span>
               </div>
             </div>
-          </div>
+          </Link>
           
           {/* Articles secondaires */}
           <div className="w-1/3 flex flex-col gap-6">
@@ -90,6 +92,16 @@ export const Home = () => {
           </div>
         </section>
       </div>
+        <section className="articles mt-20">
+          <div className="flex flex-wrap justify-between">
+            {[...articles].reverse().map((elem) => (
+              <div key={elem.id} className="p-6 w-full md:w-1/2 lg:w-1/3 flex">
+                <FormatArticles article={elem} />
+              </div>
+            ))}
+          </div>
+        </section>
+
     </div>
   )
 }

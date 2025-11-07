@@ -5,7 +5,7 @@ export const Banner = () => {
     return (
         <div className="flex flex-row justify-between items-center w-full gap-2 py-4 px-6">
             <section className="flex items-center gap-3 text-4xl">
-                <Link to="/" className="flex items-center gap-3">
+                <Link to="/" className="flex items-center gap-3 border-2">
                     <div>💡</div>
                     <div className="font-bold text-zinc-100">Goraya</div>
                 </Link>
